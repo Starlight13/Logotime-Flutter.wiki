@@ -64,9 +64,9 @@ test('Authorization Reducer - loader changed', () async {
 
 # Test types
 The Logotime app testing includes:
-  - [Unit tests](UnitTests.md)
-  - [Widget tests](WidgetTests.md)
-  - [Golden tests](GoldenTests.md)
+  - [Unit tests](wiki/UnitTests)
+  - [Widget tests](WidgetTests)
+  - [Golden tests](GoldenTests)
 
 
 
