@@ -3,7 +3,7 @@
 Golden tests include special mather compares your widget with an image file and expects that it looks the same.
 This help avoid accidental regression, when changing some bits of the code.
 
-Golden tests are a type of widget test, so itt mey be beneficial to first read the [widget tests](WidgetTests.md) section of the guide.
+Golden tests are a type of widget test, so itt mey be beneficial to first read the [widget tests](WidgetTests) section of the guide.
 
 ## Making a golden test
 
@@ -32,7 +32,7 @@ void main() {
 }
 ```
 
-> **NOTE:** In case you don't understand the *Act* step of the code, you should consult [widget tests](WidgetTests.md#define-the-actions) section of the guide.
+> **NOTE:** In case you don't understand the *Act* step of the code, you should consult [widget tests](WidgetTests#define-the-actions) section of the guide.
 
 The code outside our testWidgets function just serves to create a viewModel to pass to our Start widget, so we will skip this part.
 
@@ -179,5 +179,5 @@ This part of the guide showed how to write golden test with the help of flutter_
 - [Golden toolkit package](https://pub.dev/packages/golden_toolkit)
 
 ## Other tests
-- [Unit tests](UnitTests.md)
-- [Widget tests](WidgetTests.md)
+- [Unit tests](UnitTests)
+- [Widget tests](WidgetTests)
