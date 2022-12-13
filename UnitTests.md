@@ -196,5 +196,5 @@ This part of the guide showed how to write unit tests with the help of flutter_t
 - [Mockito package](https://pub.dev/packages/mockito)
 
 ## Other tests
-- [Widget tests](WidgetTests.md)
-- [Golden tests](GoldenTests.md)
+- [Widget tests](WidgetTests)
+- [Golden tests](GoldenTests)
