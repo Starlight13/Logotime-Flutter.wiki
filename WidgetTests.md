@@ -11,9 +11,9 @@
   - [Other tests](#other-tests)
 
 
-Widget tests are a type of unit test, where the target unit is a widget class. So before you jump in, I suggest you overview the [unit tests](UnitTests.md) section of the guide.
+Widget tests are a type of unit test, where the target unit is a widget class. So before you jump in, I suggest you overview the [unit tests](UnitTests) section of the guide.
 
-As mentioned in the [unit tests](UnitTests.md) section, we should follow these steps, when creating a test:
+As mentioned in the [unit tests](UnitTests) section, we should follow these steps, when creating a test:
 
 1. Choose a unit to test
 2. Choose a behavior to test
@@ -51,7 +51,7 @@ void main() {
 
 ## Define the necessary preparations
 
-In this case we only need to prepare a onChange function. Let's use [mocking](UnitTests.md#mocking) for this.
+In this case we only need to prepare a onChange function. Let's use [mocking](UnitTests#mocking) for this.
 
 ```dart
 class OneParameterFunctionMock<T> extends Mock {
@@ -177,5 +177,5 @@ This part of the guide showed how to write widget tests. As an example we have w
 - [Interacting with widgets during tests](https://docs.flutter.dev/cookbook/testing/widget/tap-drag)
 
 ## Other tests
-- [Unit tests](UnitTests.md)
-- [Golden tests](GoldenTests.md)
+- [Unit tests](UnitTests)
+- [Golden tests](GoldenTests)
