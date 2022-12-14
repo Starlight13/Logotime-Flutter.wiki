@@ -2,9 +2,11 @@
 
 - [Unit tests](#unit-tests)
   - [Choose a unit to test](#choose-a-unit-to-test)
+    - [System under test](#system-under-test)
   - [Choose a behavior to test](#choose-a-behavior-to-test)
   - [Define the necessary preparations](#define-the-necessary-preparations)
     - [Mocking](#mocking)
+    - [Stubs](#stubs)
   - [Define the actions](#define-the-actions)
   - [Define expected behavior](#define-expected-behavior)
   - [Summary](#summary)
@@ -49,6 +51,20 @@ void main() {
 }
 ```
 
+### System under test
+The **System Under Test (SUT)** is short for "whatever thing we are testing" and is always defined from the perspective of the test. When we are writing unit tests the SUT is whatever unit (i.e. class, object or method) we are testing.
+
+Defining an SUT is very important, as it helps to abstract from all the unnecessary components. The main idea is that only the SUT itself should cause the test to succeed or fail.  
+
+In our case, we would call the *AuthorizationMiddleware* a system under test:
+```dart
+void main() {
+  late AuthorizationMiddleware sut; //system under test
+
+  //tests will go in here
+}
+```
+
 ## Choose a behavior to test
 
 For testing a unit we need to choose the business logic to test.
@@ -85,10 +101,9 @@ Some of the objects have certain properties, which can damage our test and make 
 
 1. The object is complex
 
-
 2. It is difficult to control the output of the "helper" objects
 
-As the unit is tested in isolation, it's behavior should not be affected by unexpected outcomes of other units.
+As mentioned in the [SUT](#system-under-test) section of the guide, only the SUT should affect the result of the test, so it's behavior should not be influenced by unexpected outcomes of other units.
 
 So to prepare for testing we'll need to mock other complex objects.
 
@@ -118,13 +133,26 @@ abstract class NextDispatcher {
 
 class NextDispatcherMock extends Mock implements NextDispatcher {}
 ```
+
+### Stubs
+>Stubbing is a concept relative to mocking.\
+>**Stubs** are canned answers, usually not responding to anything outside what's programmed in for the test. They are typically just used so that the object you're testing gets the data it needs to do its work.
+
 ---
+
+Now that we know what mocking and stubbing are, we can provide another definition for [SUT](#system-under-test):
+
+>An SUT represents all of the classes in a test that are not predefined pieces of code like stubs or even mocks.
+
+---
+
+Back to our test.
 
 To prepare everything we can use the setUp function. The code in this function will run before each test in our main.
 
 ```dart
 void main() {
-  late AuthorizationMiddleware sut; //subject under testing
+  late AuthorizationMiddleware sut; //system under testing
   late NextDispatcher next;
   late MockIUserNetworkService userNetworkService;
   late Store<AppState> store;
@@ -168,7 +196,7 @@ test('Authorization middleware - refresh token expired', () async {
 
 Now it's time to check the outcome, whether it meets our expectations.
 
-For this, we would expect that the app forces us o log out. So the *LogOutAction* should be dispatched. 
+For this, we would expect that the app forces us to log out. So the *LogOutAction* should be dispatched. 
 
 Mockito package allows us to verify, whether and how many times our mock's functions were called. So we can check that our mocked store has dispatched exactly one LogOutAction.
 

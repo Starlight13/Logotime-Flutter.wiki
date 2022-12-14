@@ -5,6 +5,9 @@
   - [Choose a behavior to test](#choose-a-behavior-to-test)
   - [Define the necessary preparations](#define-the-necessary-preparations)
   - [Define the actions](#define-the-actions)
+    - [Rendering widgets](#rendering-widgets)
+    - [Interacting with widgets](#interacting-with-widgets)
+    - [Finders](#finders)
   - [Define expected behavior](#define-expected-behavior)
   - [Localization](#localization)
   - [Summary](#summary)
@@ -73,7 +76,10 @@ void main() {
 
 ## Define the actions
 
-First we need to render our widget to be able to test it, for this we can use our *WidgetTester*'s method *pumpWidget*. This function is asynchronous, so we need to use the *await* keyword.
+First we need to **render** our widget to be able to test it.
+
+### Rendering widgets
+For rendering widget we can use *WidgetTester*'s method *pumpWidget*. This function is asynchronous, so we need to use the *await* keyword.
 
 ```dart
 await tester.pumpWidget(
@@ -88,19 +94,36 @@ await tester.pumpWidget(
 ```
 > NOTE: as you can see we wrapped our widget into a Directionality widget. The reason is, that the StyledSwitch requires a Directionality widget ancestor to resolve the 'alignment' argument.
 
-The last action we need to perform is to tap on the newly created StyledSwitch. For this we can use the *WidgetTester*'s *tap* method, but first, we need to **find** our widget.
+After we have pumped the widget we can call the `tester.pump()` to rebuild it. This is useful for working with Stateful widgets, as even calling *setState* won't rebuild the widget in the test environment.
 
----
->### Finders
->To find a necessary widget in the widget tree we use *CommonFinder* class. It allows us to search for widget's according to set requirements.\
->The most frequently used methods are:
-> - ```text(String text, {bool findRichText = false, bool skipOffstage = true})``` - search for Text, EditableText, and optionally RichText widgets containing string equal to the text argument
-> - ```byWidget(Widget widget, {bool skipOffstage = true})``` - search for widgets whose current widget is the instance given by the argument.
-> - ```byType(Type type, {bool skipOffstage = true})``` - search for widgets by searching for widgets with a particular type
-> - ```byKey(Key key, {bool skipOffstage = true})```- search for widgets by searching for one with a particular Key.
-> - ```byWidgetPredicate(WidgetPredicate predicate, {String? description, bool skipOffstage = true})``` - search for widgets using a widget predicate.\
-> Go to [CommonFinders class](https://api.flutter.dev/flutter/flutter_test/CommonFinders-class.html) documentation to find out more.
----
+There is another helpful method: `tester.pumpAndSettle()`. This will call `tester.pump()` repeatedly, until there are no frames scheduled. In other words, it will wait for the animation to complete. 
+
+### Interacting with widgets
+
+Now that the widget is rendered, we can finally interact with it.
+
+The WidgetTester provides methods for entering text, tapping, and dragging: 
+- `enterText(Finder finder, String text)` - give focus to the text field and replace the content with `text`.  
+- `tap(Finder finder, {...})` - trigger pointer down + pointer up sequence at the center of the widget.
+- `drag(Finder finder, Offset offset, {...})` - drag the given widget by the given offset, by starting a drag in the middle of the widget.
+
+If any of the actions should update the widget, don't forget to *pump()* the tester to rebuild it.
+
+For this test we need to tap on the newly created StyledSwitch. For this we can use the *WidgetTester*'s *tap* method.
+
+As you may have noticed all hhe interaction methods require a *Finder* parameter. So that means, before interacting with our widget we firstt need to **find** it in the widget tree.
+
+### Finders
+To find a necessary widget in the widget tree we use *CommonFinder* class. It allows us to search for widget's according to set requirements.
+
+The most frequently used methods are:
+ - ```text(String text, {bool findRichText = false, bool skipOffstage = true})``` - search for Text, EditableText, and optionally RichText widgets containing string equal to the text argument
+ - ```byWidget(Widget widget, {bool skipOffstage = true})``` - search for widgets whose current widget is the instance given by the argument.
+ - ```byType(Type type, {bool skipOffstage = true})``` - search for widgets by searching for widgets with a particular type
+ - ```byKey(Key key, {bool skipOffstage = true})```- search for widgets by searching for one with a particular Key.
+ - ```byWidgetPredicate(WidgetPredicate predicate, {String? description, bool skipOffstage = true})``` - search for widgets using a widget predicate.
+
+ Go to [CommonFinders class](https://api.flutter.dev/flutter/flutter_test/CommonFinders-class.html) documentation to find out more.
 
 Using the WidgetTester's tap and CommonFinder's byType methods we can tap the newly created widget.
 
