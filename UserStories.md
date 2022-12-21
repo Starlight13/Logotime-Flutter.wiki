@@ -37,7 +37,7 @@
     - *And*: the message is displayed saying that there is already an organisation with the same info
 ---
 
-1. As a registered user, I want to be able to log into my account, so that I can get access to my organisation's internal information.
+2. As a registered user, I want to be able to log into my account, so that I can get access to my organisation's internal information.
 
      **Acceptance criteria**: 
 
@@ -92,7 +92,7 @@
     - *Then*: the employee can not send 'Swap shifts' request
 ---
 
-1. As the owner, I want to be able to change `SubstituteMe` rule, so that I can allow or prohibit employees to give up shifts for other employees to pick them up. 
+3. As the owner, I want to be able to change `SubstituteMe` rule, so that I can allow or prohibit employees to give up shifts for other employees to pick them up. 
 
    **Acceptance criteria**: 
 
@@ -117,7 +117,7 @@
      - *When*: the employee views their shift
     - *Then*: the employee can not request to substitute them on this shift
 
-2. As the owner, I want to be able to change `CheckIn` rule, so that I can define the actions an employee should take to check-in on the shift. 
+4. As the owner, I want to be able to change `CheckIn` rule, so that I can define the actions an employee should take to check-in on the shift. 
 
    **Acceptance criteria**: 
 
@@ -158,7 +158,7 @@
     - *And*: the employee takes a selfie
     - *And*: the employee has successfully checked in   
 ---
-3. As the owner, I want to be able to change `UnassignedShift` rule, so that I can allow or prohibit creating shifts without assignees. 
+5. As the owner, I want to be able to change `UnassignedShift` rule, so that I can allow or prohibit creating shifts without assignees. 
  
     **Acceptance criteria**: 
 
