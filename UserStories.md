@@ -74,13 +74,13 @@
     - *Given*: the `SwapShift` is set to `allowed`
     - *When*: the employee views someone else's shift
     - *Then*: the employee can send 'Swap shifts' request
-    - *And*: the other employee is able to accept or recline the 'Swap shifts' request
+    - *And*: the other employee is able to accept or decline the 'Swap shifts' request
     ---
     *Scenario 2*:
     - *Given*: the `SwapShift` is set to `allowed with approval`
     - *When*: the employee views someone else's shift
     - *Then*: the employee can send 'Swap shifts' request
-    - *And*: the other employee is able to accept or recline the 'Swap shifts' request
+    - *And*: the other employee is able to accept or decline the 'Swap shifts' request
     - *Given*: the other employee has received the request
     - *When*: the other employee accepts the request
     - *Then*: the admin receives the request to swap shifts
